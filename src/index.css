@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+  
+  body {
+    background-color: #0B192C; /* Deep Navy */
+    color: #F8FAFC;
+    overflow-x: hidden;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0B192C;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1E3E62;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #80C4E9;
+  }
+}
+
+/* Glassmorphism panel helper */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-panel-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glass-panel-hover:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 10px 40px 0 rgba(128, 196, 233, 0.2);
+}
+
+/* Soft animated blue gradient background */
+.animated-bg {
+  background: linear-gradient(135deg, #050C16 0%, #0B192C 35%, #1E3E62 70%, #0B192C 100%);
+  background-size: 400% 400%;
+  animation: gradientBG 20s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Glowing text and objects */
+.text-glow-sky {
+  text-shadow: 0 0 10px rgba(58, 190, 249, 0.6), 0 0 20px rgba(58, 190, 249, 0.3);
+}
+
+.text-glow-silver {
+  text-shadow: 0 0 10px rgba(226, 232, 240, 0.5), 0 0 20px rgba(226, 232, 240, 0.2);
+}
+
+.glow-signature {
+  text-shadow: 0 0 8px rgba(226, 232, 240, 0.6), 0 0 15px rgba(128, 196, 233, 0.5), 0 0 30px rgba(58, 190, 249, 0.3);
+  animation: signatureGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes signatureGlow {
+  0% {
+    text-shadow: 0 0 8px rgba(226, 232, 240, 0.6), 0 0 15px rgba(128, 196, 233, 0.4);
+  }
+  100% {
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.9), 0 0 22px rgba(128, 196, 233, 0.8), 0 0 35px rgba(58, 190, 249, 0.5);
+  }
+}
+
+/* Floating particles background */
+.floating-particle {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  animation: floatUp 15s linear infinite;
+  opacity: 0;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(110vh) translateX(0) scale(0.5);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-10vh) translateX(var(--drift-x, 40px)) scale(1);
+    opacity: 0;
+  }
+}
+
+/* Custom styled handwritten letter layout */
+.letter-paper {
+  background: linear-gradient(to bottom, #112240 0%, #0d1e36 100%);
+  border-radius: 12px;
+  position: relative;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.letter-paper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 40px;
+  width: 1px;
+  background: rgba(226, 232, 240, 0.1);
+}
+
+/* Masonry grid support */
+.masonry-grid {
+  display: flex;
+  margin-left: -16px; /* gutter size offset */
+  width: auto;
+}
+.masonry-grid-col {
+  padding-left: 16px; /* gutter size */
+  background-clip: padding-box;
+}
+
+/* Flip card styling */
+.flip-card {
+  perspective: 1000px;
+}
+.flip-card-inner {
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+.flip-card-flipped {
+  transform: rotateY(180deg);
+}
+.flip-card-front, .flip-card-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-card-back {
+  transform: rotateY(180deg);
+}
